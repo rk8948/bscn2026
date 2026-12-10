@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef2f7"><meta name="robots" content="noindex,nofollow">
+<title>Class Birthdays 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1b2c;--soft:#5a6a80;--depth:11px;--gold1:#ffd36b;--gold2:#f0902a;--gold3:#a85d10}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:500 15px/1.4 Manrope,system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+background:radial-gradient(120% 80% at 20% 0,#fff,transparent 60%),linear-gradient(180deg,#f4f7fb,#e6edf6) fixed;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,sans-serif;margin:0}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;pointer-events:none}
+.o1{width:300px;height:300px;top:-80px;right:-80px;background:#9ad7ff}.o2{width:320px;height:320px;bottom:5%;left:-130px;background:#ffd99a}.o3{width:240px;height:240px;bottom:-70px;right:5%;background:#c5b6ff}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:18px 16px 60px}
+.hide{display:none!important}
+/* 3D slab button */
+.b3{--rx:0deg;--ry:0deg;--c1:#5b6cff;--c2:#3a2fc4;--cd:#1d1a73;position:relative;display:block;width:100%;padding:0 0 var(--depth);border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;
+transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
+.b3 .base{position:absolute;inset:var(--depth) 0 0;border-radius:22px;background:var(--cd);box-shadow:0 20px 28px -12px rgba(25,30,90,.55)}
+.b3 .face{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));
+border:1.5px solid rgba(255,255,255,.45);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.18);transition:transform .12s}
+.b3:active .face{transform:translateY(calc(var(--depth) - 4px))}
+.b3.gold{--c1:var(--gold1);--c2:var(--gold2);--cd:var(--gold3)}.b3.gold .face{color:#3b2300}
+.b3.sm{width:auto;display:inline-block}.b3.sm .face{padding:9px 16px;border-radius:16px;font-weight:700;gap:8px}.b3.sm .base{border-radius:16px}
+.b3.red{--c1:#ff7a7a;--c2:#d6293e;--cd:#7a0f1f}.b3.dark{--c1:#33415c;--c2:#101a2e;--cd:#05080f}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 16px Sora;background:rgba(255,255,255,.25);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 8px rgba(0,0,0,.2)}
+.grow{flex:1;min-width:0}.nm{font:700 16px Sora;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:13px;opacity:.85}
+.tag{font:700 12px Sora;background:rgba(255,255,255,.25);padding:6px 10px;border-radius:99px;white-space:nowrap}.gold .tag{background:rgba(255,255,255,.55)}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.top h1{font-size:24px}.top p{margin:2px 0 0;color:var(--soft);font-size:13px}
+.hero .face{flex-direction:column;align-items:flex-start;padding:20px;gap:4px}.hero .big{font:800 54px/1 Sora}.hero .lbl{font:700 12px Sora;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.hero .nm{font-size:22px;white-space:normal}
+.srch{width:100%;margin:18px 0 14px;padding:13px 16px;border-radius:16px;border:1.5px solid #d5deea;background:#fff;font:inherit;box-shadow:inset 0 3px 6px rgba(14,27,44,.08)}
+.list{display:grid;gap:12px}.mh{margin:18px 4px 4px;font:700 12px Sora;letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
+/* gate + modal */
+.gate{min-height:80vh;display:grid;place-items:center}.gc{width:100%;max-width:380px;text-align:center}
+.gc .em{font-size:62px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.25));animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(4deg)}}
+.pw{width:100%;margin:14px 0 16px;padding:14px 16px;border-radius:16px;border:1.5px solid #d5deea;background:#fff;font:inherit;text-align:center;box-shadow:inset 0 3px 6px rgba(14,27,44,.1)}
+.err{color:#d6293e;font-weight:700;min-height:20px;margin:0 0 8px;font-size:13px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(14,18,51,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:14px}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:420px;max-height:92vh;overflow:auto;background:#fff;border-radius:28px;box-shadow:0 40px 80px -20px rgba(0,0,0,.55);animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.85) translateY(30px);opacity:0}}
+.sh{padding:26px 20px 56px;text-align:center;color:#fff;background:linear-gradient(135deg,#5b6cff,#a24bd6);position:relative}
+.sh.today{background:linear-gradient(135deg,var(--gold1),#ff8a3d);color:#3b2300}
+.sh .av{width:88px;height:88px;font-size:30px;margin:0 auto 10px;border:3px solid rgba(255,255,255,.7)}.sh h2{font-size:24px}
+.x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.3);color:inherit;font-size:18px;cursor:pointer}
+.sb{padding:0 18px 20px;margin-top:-34px;position:relative}
+.ring{width:150px;height:150px;margin:0 auto 12px;position:relative;filter:drop-shadow(0 12px 12px rgba(40,40,120,.3))}
+.ring svg{transform:rotate(-90deg)}.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#fff;border-radius:50%;margin:12px}
+.ring b{font:800 38px/1 Sora}.ring span{font-size:12px;color:var(--soft)}
+.hms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.hms div{background:#f1f4fb;border-radius:14px;padding:8px;text-align:center;box-shadow:inset 0 2px 4px rgba(14,27,44,.08)}.hms b{display:block;font:800 20px Sora}.hms span{font-size:11px;color:var(--soft)}
+.row{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #edf0f6}
+.ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#eef0ff;font-size:18px}
+.row small{display:block;color:var(--soft);font-size:12px}.row div:last-child{min-width:0;word-break:break-word}
+.hb{text-align:center;font:800 26px/1.2 Sora;margin:8px 0 14px;background:linear-gradient(90deg,#f0902a,#d6293e,#5b6cff,#f0902a);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 3s linear infinite}
+@keyframes sh{to{background-position:300%}}
+.dob{width:100%;padding:12px;border-radius:14px;border:1.5px solid #d5deea;font:inherit;margin:8px 0 10px}
+/* admin */
+.adm{position:fixed;inset:0;z-index:25;background:linear-gradient(180deg,#f4f7fb,#e6edf6);overflow:auto;display:none}.adm.on{display:block}
+.ac{background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 24px -14px rgba(20,30,80,.5),inset 0 0 0 1px #e6ebf4}
+.ac h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}.ac dl{margin:8px 0 0;display:grid;grid-template-columns:104px 1fr;gap:4px 10px;font-size:13.5px}
+.ac dt{color:var(--soft)}.ac dd{margin:0;word-break:break-word}.warn{background:#fff7e0;border:1px solid #f3dd9b;color:#7a5500;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+/* fireworks */
+#cel{position:fixed;inset:0;z-index:40;display:none;background:radial-gradient(circle at 50% 40%,rgba(30,20,80,.88),rgba(5,5,25,.96))}#cel.on{display:block}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.cm{position:absolute;left:0;right:0;top:16%;text-align:center;color:#fff;pointer-events:none;padding:0 16px}
+.cm h2{font-size:clamp(34px,9vw,64px);background:linear-gradient(90deg,#ffd36b,#ff6b9a,#8fe3ff,#ffd36b);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 3s linear infinite;text-shadow:0 0 30px rgba(255,200,100,.3)}
+.cm p{opacity:.85;margin-top:8px}.cx{position:absolute;bottom:26px;left:0;right:0;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== PREMIUM DARK ===== */
+:root{--ink:#eef1ff;--soft:#8f98c4}
+body{background:#060919;color:var(--ink)}
+body:before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 18% 18%,rgba(110,90,255,.38),transparent 70%),radial-gradient(35% 30% at 82% 28%,rgba(255,170,60,.22),transparent 70%),radial-gradient(40% 40% at 50% 92%,rgba(30,200,255,.2),transparent 70%);animation:aur 16s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(4%,3%) rotate(6deg) scale(1.12)}}
+.orb{display:none}
+.top h1,.gc h1{background:linear-gradient(90deg,#fff 20%,#ffd36b 50%,#fff 80%);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+.srch,.pw,.dob{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);color:var(--ink);box-shadow:inset 0 3px 8px rgba(0,0,0,.45);color-scheme:dark}
+.srch::placeholder,.pw::placeholder{color:#7c85b3}
+.b3 .face{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -8px 16px rgba(0,0,0,.3),0 0 26px -8px var(--c1);overflow:hidden}
+.b3 .face:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sw 5s ease-in-out infinite}
+@keyframes sw{60%,100%{left:120%}}
+.b3 .base{box-shadow:0 24px 32px -12px rgba(0,0,0,.85)}
+.sheet{background:linear-gradient(180deg,#151b3d,#0b1027);border:1px solid rgba(255,255,255,.14);color:var(--ink)}
+.row{border-color:rgba(255,255,255,.08)}.ic{background:rgba(255,255,255,.08)}.ring .c{background:#11173a}.ring circle:first-child{stroke:rgba(255,255,255,.1)}
+.hms div{background:rgba(255,255,255,.06);box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+.ac{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.adm{background:#060919}
+.warn{background:rgba(255,200,80,.1);border-color:rgba(255,200,80,.3);color:#ffd98a}
+.chips{display:flex;gap:8px;overflow:auto;margin-top:18px;padding-bottom:2px}
+.chip{flex:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--ink);padding:8px 14px;border-radius:99px;font:700 13px Sora;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:#3b2300;border-color:transparent;box-shadow:0 0 18px rgba(255,180,60,.45)}
+.wish{margin:0 0 12px;padding:14px 16px;border-radius:16px;background:rgba(255,211,107,.1);border:1px solid rgba(255,211,107,.35);text-align:center;font-weight:700;line-height:1.5}
+.srch{margin-top:12px}
+</style></head><body>
+<i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+<div class="wrap">
+
+<section id="gate" class="gate"><div class="gc">
+ <div class="em">🎂</div><h1 style="margin-top:8px">Class Birthdays</h1><p style="color:var(--soft);margin:6px 0 0">Enter the class password to continue</p>
+ <input id="pw" class="pw" type="password" placeholder="Class password" autocomplete="off">
+ <p id="ge" class="err"></p>
+ <button class="b3" id="go"><span class="base"></span><span class="face" style="justify-content:center;font:700 16px Sora">🔓 Unlock</span></button>
+</div></section>
+
+<section id="app" class="hide">
+ <div class="top"><div><h1>🎂 Class Birthdays</h1><p id="cnt"></p></div>
+  <div style="display:flex;gap:10px"><button class="b3 sm dark" id="snd"><span class="base"></span><span class="face">🔊</span></button><button class="b3 sm dark" id="adm"><span class="base"></span><span class="face">🔐 Admin</span></button></div></div>
+ <div id="hero"></div>
+ <div class="chips" id="chips"><button class="chip on" data-f="all">All</button><button class="chip" data-f="month">This month</button><button class="chip" data-f="30">Next 30 days</button></div>
+ <input id="q" class="srch" placeholder="🔍 Search a classmate…">
+ <div id="list" class="list"></div>
+</section>
+</div>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="adm" id="adm1"><div class="wrap" id="admc"></div></div>
+<div id="cel"><canvas id="fx"></canvas><div class="cm"><h2 id="cn"></h2><p id="cw" style="font-size:18px;max-width:560px;margin:12px auto 0"></p><p style="font-size:13px;opacity:.6">Tap anywhere for more fireworks ✨</p></div>
+ <div class="cx"><button class="b3 sm gold" id="cc"><span class="base"></span><span class="face">Close</span></button></div></div>
+
+<script>
+const API='https://bdaybscn2026.kumar8948rahul.workers.dev';   // <-- put your worker URL here
+const $=i=>document.getElementById(i),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let K=localStorage.getItem('ck')||'',P=[],cur=null,tk=null,WS=null,SND=localStorage.getItem('snd')!='0',FL='all',LB=0,AC;
+
+/* ---- dates (India time) ---- */
+const today=()=>{const[y,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);return{y,m,d}};
+const lp=y=>y%4==0&&y%100!=0||y%400==0;
+function nxt(p){const t=today(),T=Date.UTC(t.y,t.m-1,t.d),mk=y=>Date.UTC(y,p.m-1,p.m==2&&p.d==29&&!lp(y)?28:p.d);let X=mk(t.y);if(X<T)X=mk(t.y+1);return{days:Math.round((X-T)/864e5),X,at:X-19800000}}
+const tkey=()=>{const t=today();return t.y+'-'+t.m+'-'+t.d};
+const fmt=p=>p.d+' '+MN[p.m-1];
+const ini=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const hue=n=>[...n].reduce((s,c)=>s+c.charCodeAt(0),0)*37%360;
+const dayTxt=d=>d==0?'TODAY 🎉':d==1?'Tomorrow':'in '+d+' days';
+
+/* ---- sound + wishes ---- */
+const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC};
+function tone(f,t0,d,ty,v){const a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const tap=()=>{if(SND){tone(660,0,.08,'triangle',.1);tone(990,.05,.1,'sine',.07)}};
+const chime=()=>{if(SND)[784,988,1175,1568].forEach((f,i)=>tone(f,i*.09,.5,'sine',.09))};
+function boom(){if(!SND||Date.now()-LB<280)return;LB=Date.now();const a=ac(),n=a.sampleRate*.45,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=650;g.gain.value=.4;s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
+function tune(){if(!SND)return;let t=0;[[7,.75],[7,.25],[9,1],[7,1],[12,1],[11,2],[7,.75],[7,.25],[9,1],[7,1],[14,1],[12,2],[7,.75],[7,.25],[19,1],[16,1],[12,1],[11,1],[9,1],[17,.75],[17,.25],[16,1],[12,1],[14,1],[12,2]].forEach(([s,b])=>{tone(261.63*2**(s/12),t,b*.4,'triangle',.13);t+=b*.4})}
+function speak(t){if(!SND||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,''));u.rate=.95;u.pitch=1.1;const v=speechSynthesis.getVoices().find(v=>/^en-(IN|GB|US)/.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+function pick(p){const w=WS||{},dk=String(p.m).padStart(2,'0')+'-'+String(p.d).padStart(2,'0'),pool=(w.byPerson&&(w.byPerson[p.id.toLowerCase()]||w.byPerson[p.name.toLowerCase()]))||(w.byDate&&w.byDate[dk])||(w.default&&w.default.length?w.default:['Happy Birthday {name}! 🎉 Have a wonderful year ahead!']);
+ return pool[Math.random()*pool.length|0].replace(/\{name\}/g,p.name).replace(/\{first\}/g,p.name.split(' ')[0])}
+const dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click()};
+const snd=()=>$('snd').querySelector('.face').textContent=SND?'🔊':'🔇';
+$('snd').onclick=()=>{SND=!SND;localStorage.setItem('snd',SND?'1':'0');snd();if(SND)tap();else window.speechSynthesis&&speechSynthesis.cancel()};snd();
+
+/* ---- api ---- */
+const api=(p,o={},adm)=>fetch(API+p,{...o,headers:{'Content-Type':'application/json',[adm?'X-Admin-Key':'X-Class-Key']:adm||K}});
+async function unlock(key,silent){
+ K=key;let r;try{r=await api('/birthdays')}catch(e){$('ge').textContent='Cannot reach server';return}
+ if(!r.ok){K='';localStorage.removeItem('ck');if(!silent)$('ge').textContent='Wrong password ❌';return}
+ localStorage.setItem('ck',K);api('/wishes').then(r=>r.json()).then(j=>WS=j.wishes).catch(()=>{});P=(await r.json()).people.map(p=>({...p,n:nxt(p)}));
+ P.sort((a,b)=>a.n.days-b.n.days||a.name.localeCompare(b.name));
+ $('gate').classList.add('hide');$('app').classList.remove('hide');draw();autoCel()}
+$('go').onclick=()=>unlock($('pw').value);$('pw').onkeydown=e=>e.key=='Enter'&&unlock($('pw').value);
+if(K)unlock(K,true);
+
+/* ---- list ---- */
+const card=(p,i)=>{const h=hue(p.name),t=p.n.days==0;
+ return `<button class="b3 ${t?'gold':''}" data-i="${i}" style="${t?'':`--c1:hsl(${h} 78% 58%);--c2:hsl(${(h+35)%360} 80% 42%);--cd:hsl(${h} 70% 22%)`}"><span class="base"></span><span class="face"><span class="av">${esc(ini(p.name))}</span><span class="grow"><div class="nm">${esc(p.name)}</div><div class="sub">🎂 ${fmt(p)}</div></span><span class="tag">${dayTxt(p.n.days)}</span></span></button>`};
+function draw(){
+ $('cnt').textContent=P.length+' classmates · '+P.filter(p=>p.m==today().m).length+' this month';const q=$('q').value.trim().toLowerCase();
+ const L=P.map((p,i)=>[p,i]).filter(([p])=>(!q||p.name.toLowerCase().includes(q))&&(FL=='all'||FL=='month'&&p.m==today().m||FL=='30'&&p.n.days<=30));
+ const n=P[0];if(n){const t=n.n.days==0,same=P.filter(p=>p.n.days==n.n.days);
+  $('hero').innerHTML=`<button class="b3 hero ${t?'gold':''}" data-i="0" style="--c1:#6a5bff;--c2:#b04bd8;--cd:#2b1a73"><span class="base"></span><span class="face"><span class="lbl">${t?'🎉 Today':'⏰ Next birthday'}</span><span class="nm">${same.map(p=>esc(p.name)).join(' & ')}</span><span class="big">${t?'Happy Birthday!':n.n.days+'<small style="font-size:20px"> day'+(n.n.days>1?'s':'')+' left</small>'}</span><span class="sub">🎂 ${fmt(n)}</span></span></button>`}
+ $('list').innerHTML=L.map(([p,i])=>card(p,i)).join('')||'<p style="text-align:center;color:var(--soft)">No one found</p>'}
+$('q').oninput=draw;
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){FL=f.dataset.f;tap();document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==f));draw();return}const b=e.target.closest('[data-i]');if(b){tap();show(+b.dataset.i)}});
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.b3');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');b.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*9+'deg')});
+document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.b3');if(b&&!b.contains(e.relatedTarget)){b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')}});
+
+/* ---- contact-card modal ---- */
+function show(i){cur=P[i];const p=cur,t=p.n.days==0,wk=t&&(p.wish=pick(p)),wd=DY[new Date(p.n.X).getUTCDay()],C=327,off=C*(p.n.days/365),done=localStorage.getItem('bd')==p.id+'|'+tkey();
+ $('sheet').innerHTML=`<div class="sh ${t?'today':''}"><button class="x" onclick="shut()">✕</button><div class="av">${esc(ini(p.name))}</div><h2>${esc(p.name)}</h2><div class="sub">${t?'🎂 Birthday today':'Classmate'}</div></div>
+ <div class="sb">${t?`<div class="hb">🎉 Happy Birthday<br>${esc(p.name)}! 🎉</div><div class="wish" id="wsh">“${esc(p.wish)}”</div><button class="b3 sm dark" style="margin:0 auto 14px;display:block" onclick="again()"><span class="base"></span><span class="face">🔁 Another wish</span></button>
+  <div id="cl">${done?`<button class="b3 gold" onclick="celeb()"><span class="base"></span><span class="face" style="justify-content:center;font:700 15px Sora">🎆 Play my fireworks again</span></button>`:
+  `<button class="b3 gold" onclick="claim()"><span class="base"></span><span class="face" style="justify-content:center;font:700 15px Sora">🎆 I'm ${esc(p.name.split(' ')[0])} — start my celebration</span></button>`}</div>`:
+ `<div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="52" fill="none" stroke="#e6e9f7" stroke-width="12"/><circle cx="75" cy="75" r="52" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/><defs><linearGradient id="g"><stop offset="0" stop-color="#5b6cff"/><stop offset="1" stop-color="#ff6b9a"/></linearGradient></defs></svg><div class="c"><b>${p.n.days}</b><span>day${p.n.days>1?'s':''} left</span></div></div>
+  <div class="hms"><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>sec</span></div></div>`}
+  <div class="row" style="margin-top:12px"><div class="ic">🎂</div><div><small>Birthday</small><b>${fmt(p)}</b></div></div>
+  <div class="row"><div class="ic">📅</div><div><small>${t?'Today is':'Next one on'}</small><b>${wd}, ${fmt(p)}</b></div></div>
+  <div class="row"><div class="ic">⏳</div><div><small>Countdown</small><b>${dayTxt(p.n.days)}</b></div></div></div>`;
+ $('ov').classList.add('on');if(t){chime();speak(p.wish)}clearInterval(tk);tick();tk=setInterval(tick,1000)}
+function again(){cur.wish=pick(cur);$('wsh').textContent='“'+cur.wish+'”';tap();speak(cur.wish)}
+function tick(){if(!cur||!$('h'))return;let s=Math.max(0,Math.floor((cur.n.at-Date.now())/1000))%86400;$('h').textContent=Math.floor(s/3600);$('m').textContent=Math.floor(s%3600/60);$('s').textContent=s%60}
+const shut=()=>{$('ov').classList.remove('on');clearInterval(tk)};
+$('ov').onclick=e=>{if(e.target.id=='ov')shut()};
+
+/* ---- birthday person proves identity (full DOB) ---- */
+function claim(){$('cl').innerHTML=`<p style="margin:0;color:var(--soft);font-size:13px">Only the birthday person gets the fireworks. Enter your full date of birth:</p><input class="dob" id="dob" type="date"><p id="ce" class="err"></p><button class="b3 gold" onclick="verify()"><span class="base"></span><span class="face" style="justify-content:center;font:700 15px Sora">Verify &amp; celebrate 🎉</span></button>`}
+async function verify(){const v=$('dob').value;if(!v){$('ce').textContent='Choose your date of birth';return}
+ const r=await api('/celebrate',{method:'POST',body:JSON.stringify({id:cur.id,dob:v})}).then(r=>r.json()).catch(()=>({}));
+ if(r.ok){localStorage.setItem('bd',cur.id+'|'+tkey());celeb()}else $('ce').textContent="That doesn't match ❌"}
+function autoCel(){const k=localStorage.getItem('bd')||'',p=P.find(p=>p.n.days==0&&k==p.id+'|'+tkey());if(p){cur=p;celeb()}}
+
+/* ---- fireworks ---- */
+const cv=$('fx'),cx=cv.getContext('2d');let F=[],W,H,raf,iv;
+const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
+function burst(x,y){boom();const h=Math.random()*360;for(let i=0;i<90;i++){const a=Math.random()*6.283,s=Math.random()*6.5+1.5;F.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h:h+Math.random()*50,r:Math.random()*2+1})}}
+function loop(){cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.2)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+ F.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.vy*=.985;p.l-=.011;cx.fillStyle=`hsla(${p.h},100%,60%,${Math.max(p.l,0)})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});F=F.filter(p=>p.l>0);raf=requestAnimationFrame(loop)}
+function celeb(){shut();$('cn').textContent='Happy Birthday, '+cur.name.split(' ')[0]+'! 🎂';cur.wish=cur.wish||pick(cur);$('cw').textContent='“'+cur.wish+'”';tune();setTimeout(()=>speak(cur.wish),900);$('cel').classList.add('on');size();cancelAnimationFrame(raf);loop();
+ let n=0;clearInterval(iv);iv=setInterval(()=>{burst(Math.random()*W,Math.random()*H*.6+40);if(++n>40)clearInterval(iv)},450);burst(W/2,H/2.5)}
+$('cel').onclick=e=>{if(!e.target.closest('#cc'))burst(e.clientX,e.clientY)};
+$('cc').onclick=()=>{$('cel').classList.remove('on');cancelAnimationFrame(raf);clearInterval(iv);F=[]};
+addEventListener('resize',()=>$('cel').classList.contains('on')&&size());
+
+/* ---- admin (layer 2) ---- */
+$('adm').onclick=()=>{cur=null;$('sheet').innerHTML=`<div class="sh" style="background:linear-gradient(135deg,#33415c,#101a2e);padding-bottom:26px"><button class="x" onclick="shut()">✕</button><div style="font-size:42px">🔐</div><h2>Admin access</h2></div><div class="sb" style="margin-top:0;padding-top:16px;text-align:center"><input id="ap" class="pw" type="password" placeholder="Admin password" style="margin-top:0"><p id="ae" class="err"></p><button class="b3 dark" id="ago"><span class="base"></span><span class="face" style="justify-content:center;font:700 15px Sora">Open admin panel</span></button></div>`;
+ $('ov').classList.add('on');$('ago').onclick=openAdm;$('ap').onkeydown=e=>e.key=='Enter'&&openAdm();setTimeout(()=>$('ap').focus(),50)};
+let A='';
+async function openAdm(){const k=$('ap').value,r=await api('/admin/all',{},k).catch(()=>null);
+ if(!r||!r.ok){$('ae').textContent='Wrong admin password ❌';return}A=k;shut();drawAdm((await r.json()).people)}
+function drawAdm(L){
+ const D=L.map(s=>{const p=s.dob?{m:+s.dob.slice(5,7),d:+s.dob.slice(8,10)}:null;return{...s,n:p?nxt(p):{days:9999}}}).sort((a,b)=>a.n.days-b.n.days||a.name.localeCompare(b.name));
+ const bad=D.filter(s=>!s.dob),age=s=>{if(!s.dob)return'';const t=today(),y=+s.dob.slice(0,4);let a=t.y-y;if(t.m<+s.dob.slice(5,7)||t.m==+s.dob.slice(5,7)&&t.d<+s.dob.slice(8,10))a--;return a};
+ const r=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
+ $('admc').innerHTML=`<div class="top"><div><h1>🔐 Admin</h1><p>${D.length} students · full details</p></div><button class="b3 sm red" onclick="$('adm1').classList.remove('on');A=''"><span class="base"></span><span class="face">Close</span></button></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="b3 sm" style="cursor:pointer"><span class="base"></span><span class="face">📥 Import backup JSON</span><input type="file" id="imp" accept=".json" hidden></label><button class="b3 sm" id="exs"><span class="base"></span><span class="face">📤 Export students</span></button><label class="b3 sm" style="cursor:pointer"><span class="base"></span><span class="face">🎁 Import wishes</span><input type="file" id="impw" accept=".json" hidden></label><button class="b3 sm" id="exw"><span class="base"></span><span class="face">📤 Export wishes</span></button></div>
+ ${bad.length?`<div class="warn" style="margin-top:14px">⚠ Birthday could not be read for: ${bad.map(s=>esc(s.name)+' ('+esc(s.dobRaw||'empty')+')').join(', ')}</div>`:''}
+ <input id="aq" class="srch" placeholder="🔍 Search name, father, address…"><div class="list" id="al"></div>`;
+ const paint=()=>{const q=$('aq').value.trim().toLowerCase();$('al').innerHTML=D.filter(s=>!q||JSON.stringify(s).toLowerCase().includes(q)).map(s=>`<div class="ac"><h3><span>${esc(s.name)}</span><span style="font-size:12px;color:var(--soft)">${s.dob?dayTxt(s.n.days):'—'}</span></h3><dl>${r('Birthday',s.dob?fmt({d:+s.dob.slice(8,10),m:+s.dob.slice(5,7)})+' '+s.dob.slice(0,4)+' (age '+age(s)+')':'')}${r('Roll no',s.roll)}${r('Father',s.father)}${r('Mother',s.mother)}${r('Religion',s.religion)}${r('Permanent addr.',s.perm)}${r('Local addr.',s.local)}${r('Other',s.other)}</dl></div>`).join('')||'<p style="text-align:center;color:var(--soft)">Nothing here yet — import your backup file.</p>'};
+ paint();$('aq').oninput=paint;$('adm1').classList.add('on');
+ $('exs').onclick=()=>dl('students_backup.json',JSON.stringify(L));
+ $('exw').onclick=async()=>{const j=await api('/wishes',{},A).then(r=>r.json()).catch(()=>null);if(j)dl('wishes.json',JSON.stringify(j.wishes,null,1))};
+ $('impw').onchange=async e=>{const f=e.target.files[0];if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(x){alert('Invalid file');return}const res=await api('/admin/wishes',{method:'POST',body:JSON.stringify(j)},A).then(r=>r.json()).catch(()=>({error:'Network error'}));if(res.ok){alert('Wishes saved: '+res.count);api('/wishes').then(r=>r.json()).then(j=>WS=j.wishes)}else alert(res.error||'Failed')};
+ $('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(x){alert('Invalid file');return}
+  const res=await api('/admin/import',{method:'POST',body:JSON.stringify(j)},A).then(r=>r.json()).catch(()=>({error:'Network error'}));
+  if(res.ok){alert('Imported '+res.saved+' students'+(res.unreadableDob.length?'\n'+res.unreadableDob.length+' have unreadable birthdays':''));const r2=await api('/admin/all',{},A);drawAdm((await r2.json()).people);unlock(K,true)}else alert(res.error||'Import failed')}}
+</script></body></html>
