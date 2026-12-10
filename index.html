@@ -160,7 +160,7 @@ async function unlock(key,silent){
  localStorage.setItem('ck',K);api('/wishes').then(r=>r.json()).then(j=>WS=j.wishes).catch(()=>{});P=(await r.json()).people.map(p=>({...p,n:nxt(p)}));
  P.sort((a,b)=>a.n.days-b.n.days||a.name.localeCompare(b.name));
  $('gate').classList.add('hide');$('app').classList.remove('hide');draw();autoCel()}
-$('go').onclick=()=>unlock($('pw').value);$('pw').onkeydown=e=>e.key=='Enter'&&unlock($('pw').value);
+$('go').onclick=()=>unlock($('pw').value);$('pw').onkeydown=e=>{if(e.key=='Enter')unlock($('pw').value)};
 if(K)unlock(K,true);
 
 /* ---- list ---- */
@@ -215,7 +215,7 @@ addEventListener('resize',()=>$('cel').classList.contains('on')&&size());
 
 /* ---- admin (layer 2) ---- */
 $('adm').onclick=()=>{cur=null;$('sheet').innerHTML=`<div class="sh" style="background:linear-gradient(135deg,#33415c,#101a2e);padding-bottom:26px"><button class="x" onclick="shut()">✕</button><div style="font-size:42px">🔐</div><h2>Admin access</h2></div><div class="sb" style="margin-top:0;padding-top:16px;text-align:center"><input id="ap" class="pw" type="password" placeholder="Admin password" style="margin-top:0"><p id="ae" class="err"></p><button class="b3 dark" id="ago"><span class="base"></span><span class="face" style="justify-content:center;font:700 15px Sora">Open admin panel</span></button></div>`;
- $('ov').classList.add('on');$('ago').onclick=openAdm;$('ap').onkeydown=e=>e.key=='Enter'&&openAdm();setTimeout(()=>$('ap').focus(),50)};
+ $('ov').classList.add('on');$('ago').onclick=openAdm;$('ap').onkeydown=e=>{if(e.key=='Enter')openAdm()};setTimeout(()=>$('ap').focus(),50)};
 let A='';
 async function openAdm(){const k=$('ap').value,r=await api('/admin/all',{},k).catch(()=>null);
  if(!r||!r.ok){$('ae').textContent='Wrong admin password ❌';return}A=k;shut();drawAdm((await r.json()).people)}
