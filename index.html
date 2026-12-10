@@ -155,8 +155,8 @@ $('snd').onclick=()=>{SND=!SND;localStorage.setItem('snd',SND?'1':'0');snd();if(
 /* ---- api ---- */
 const api=(p,o={},adm)=>fetch(API+p,{...o,headers:{'Content-Type':'application/json',[adm?'X-Admin-Key':'X-Class-Key']:adm||K}});
 async function unlock(key,silent){
- K=key;let r;try{r=await api('/birthdays')}catch(e){$('ge').textContent='Cannot reach server';return}
- if(!r.ok){K='';localStorage.removeItem('ck');if(!silent)$('ge').textContent='Wrong password ❌';return}
+ K=key;let r;try{r=await api('/birthdays')}catch(e){$('ge').textContent='Cannot reach server (CORS / URL check karo)';return}
+ if(!r.ok){K='';if(r.status==401){localStorage.removeItem('ck');if(!silent)$('ge').textContent='Wrong password ❌'}else if(!silent){const j=await r.json().catch(()=>({}));$('ge').textContent=j.error||('Server error '+r.status)}return}
  localStorage.setItem('ck',K);api('/wishes').then(r=>r.json()).then(j=>WS=j.wishes).catch(()=>{});P=(await r.json()).people.map(p=>({...p,n:nxt(p)}));
  P.sort((a,b)=>a.n.days-b.n.days||a.name.localeCompare(b.name));
  $('gate').classList.add('hide');$('app').classList.remove('hide');draw();autoCel()}
